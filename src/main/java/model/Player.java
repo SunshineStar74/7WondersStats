@@ -26,16 +26,15 @@ public class Player {
     private double averageScore;
     private int highestScore;
 
-    // Game-specific scores
-    private int war;
-    private int coins;
-    private int wonder;
-    private int civilian;
-    private int commercial;
-    private int guilds;
-    private int scientific;
-    // Total score for the current game
-    private int gameTotal;
+    // Overall-specific scores
+    private int overallWar;
+    private int overallCoins;
+    private int overallWonder;
+    private int overallCivilian;
+    private int overallCommercial;
+    private int overallGuilds;
+    private int overallScientific;
+    
 
     // --------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -50,15 +49,13 @@ public class Player {
         averageScore = 0;
         highestScore = 0;
 
-        war = 0;
-        coins = 0;
-        wonder = 0;
-        civilian = 0;
-        commercial = 0;
-        guilds = 0;
-        scientific = 0;
-        
-        gameTotal = 0;
+        overallWar = 0;
+        overallCoins = 0;
+        overallWonder = 0;
+        overallCivilian = 0;
+        overallCommercial = 0;
+        overallGuilds = 0;
+        overallScientific = 0;
     }
 
     // Constructor with name only
@@ -73,15 +70,13 @@ public class Player {
         averageScore = 0;
         highestScore = 0;
 
-        war = 0;
-        coins = 0;
-        wonder = 0;
-        civilian = 0;
-        commercial = 0;
-        guilds = 0;
-        scientific = 0;
-
-        gameTotal = 0;
+        overallWar  = 0;
+        overallCoins = 0;
+        overallWonder = 0;
+        overallCivilian = 0;
+        overallCommercial = 0;
+        overallGuilds = 0;
+        overallScientific = 0;
     }
 
     // Constructor with all score categories
@@ -96,22 +91,21 @@ public class Player {
         averageScore = 0;
         highestScore = 0;
 
-        war = w;
-        coins = c;
-        wonder = won;
-        civilian = civ;
-        commercial = com;
-        guilds = g;
-        scientific = s;
+        overallWar = w;
+        overallCoins = c;
+        overallWonder = won;
+        overallCivilian = civ;
+        overallCommercial = com;
+        overallGuilds = g;
+        overallScientific = s;
 
-        gameTotal = war + coins + wonder + civilian + commercial + guilds + scientific;
         System.out.println("Previous High Score: " + highestScore);
-        highestScore = gameTotal;  // Initially, first score is highest
+        highestScore = 0;  // Initially, first score is highest
         System.out.println("New High Score: " + highestScore);
     }
 
-    // Constructor with nicknames and all score categories
-    public Player(String n, Map<String, String> names, int w, int c, int won, int civ, int com, int g, int s) {
+    // Constructor with nicknames
+    public Player(String n, Map<String, String> names) {
         name = n;
         this.names = new HashMap<>(names);
 
@@ -121,17 +115,16 @@ public class Player {
         averageScore = 0;
         highestScore = 0;
     
-        war = w;
-        coins = c;
-        wonder = won;
-        civilian = civ;
-        commercial = com;
-        guilds = g;
-        scientific = s;
+        overallWar = 0;
+        overallCoins = 0;
+        overallWonder = 0;
+        overallCivilian = 0;
+        overallCommercial = 0;
+        overallGuilds = 0;
+        overallScientific = 0;
 
-        this.gameTotal = war + coins + wonder + civilian + commercial + guilds + scientific;
         System.out.println("Previous High Score: " + this.highestScore);
-        this.highestScore = this.gameTotal;  // Initially, first score is highest
+        this.highestScore = 0;  // Initially, first score is highest
         System.out.println("New High Score: " + this.highestScore);
     }
 
@@ -157,22 +150,19 @@ public class Player {
     public int getTotalPoints (){return totalPoints;}
     public double getAverageScore (){return averageScore;}
     public int getHighestScore (){return highestScore;}
-    public int getGameTotal (){return gameTotal;}
 
     // Setters
     public void addNickname(String nn) { names.put(nn, name); }
     public void changeName(String newName) { name = newName; }
     public void setNicknames(Map<String, String> n) { names = (HashMap<String, String>) n; }
     public void setGameScores(int w, int c, int won, int civ, int com, int g, int s) {
-        war = w;
-        coins = c;
-        wonder = won;
-        civilian = civ;
-        commercial = com;
-        guilds = g;
-        scientific = s;
-
-        gameTotal = war + coins + wonder + civilian + commercial + guilds + scientific;
+        overallWar = w;
+        overallCoins = c;
+        overallWonder = won;
+        overallCivilian = civ;
+        overallCommercial = com;
+        overallGuilds = g;
+        overallScientific    = s;
     }
 
 
